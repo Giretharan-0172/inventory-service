@@ -1,0 +1,26 @@
+spring:
+  application:
+    name: orderflow-inventory
+
+  data:
+    mongodb:
+      # ${VAR_NAME:DEFAULT_VALUE}
+      # If running in Docker, it uses the ENV var.
+      # If running locally (IntelliJ), it defaults to localhost.
+      uri: ${SPRING_DATA_MONGODB_URI:mongodb://localhost:27017/orderflow_db}
+      auto-index-creation: true
+
+  jackson:
+    default-property-inclusion: non_null
+
+management:
+  endpoints:
+    web:
+      exposure:
+        include: health,info,prometheus
+  metrics:
+    tags:
+      application: ${spring.application.name}
+
+server:
+  port: 8080
